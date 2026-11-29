@@ -8,8 +8,8 @@ the group agreed on in advance.
 **Assignment 1: submitted and done** (deadline 2026-10-04 23:59). All phases (0-7) and the
 redesign are merged (PRs #1-#13). A1 spec: @docs/assignment_spec.md
 
-**Assignment 2: in progress.** Deadline **2026-11-29 23:59** (moved from 11-22); my target is
-to tag `submission` by **2026-11-25 23:59**. Spec: @docs/assignment2_spec.md
+**Assignment 2: built, deployed and tagged.** Deadline **2026-11-29 23:59** (moved from 11-22). The
+`submission` tag was first pushed on 2026-11-28; moving it needs my OK. Spec: @docs/assignment2_spec.md
 Nothing is provided: I write the Dockerfiles, compose file, pipeline and deployment myself.
 
 A2 roadmap (from class):
@@ -512,7 +512,8 @@ work protocol.
 
 ## A2 schedule
 Deadline **Sunday 2026-11-29 23:59** (moved from 11-22). Target: tag `submission` by **Friday
-2026-11-27 23:59** (moved from 11-25 after Mon 23 slipped, then from 11-26 after Tue 24 slipped). Every day needs at least one pushed
+2026-11-27 23:59** (moved from 11-25 after Mon 23 slipped, then from 11-26 after Tue 24 slipped);
+actually tagged on Sat 28. Every day needs at least one pushed
 commit (push timestamps count).
 
 | Day | Phases | Roughly what |
@@ -523,13 +524,14 @@ commit (push timestamps count).
 | Sun 22 | 4. CI | Done. GitHub Actions CI (lint, tests, coverage ≥70%, validation, image builds), OpenAPI files. ADR-9. |
 | Mon 23 | (none) | Slipped: no commits. |
 | Tue 24 | (none) | Slipped: only the Phase 5 decisions commit. |
-| Wed 25 | 5. Azure + CD | Azure initial setup from `docs/azure_deployment_guide.md`, images to GHCR, CD to Container Apps + the storage static website, post-deploy health check, with only migration 001 deployed. ADR-8. |
-| Thu 26 | 6. Evidence | Data on Azure, then migration 002 deployed and the data shown to survive; partial-failure and pipeline evidence (a failed run that was fixed). ADR-10. |
-| Fri 27 | Docs and submission | README, diagrams, report, AI_USAGE.md complete, final checks; tag `submission` on `main` before 23:59. |
-| Sat 28 - Sun 29 | Buffer | Only if something slips. |
+| Wed 25 | 5. Azure + CD | Done. Azure initial setup from `docs/azure_deployment_guide.md`, images to GHCR, CD to Container Apps + the storage static website, post-deploy health check, with only migration 001 deployed. ADR-8. |
+| Thu 26 | (none) | Slipped: Phase 5 had run past midnight. |
+| Fri 27 | 6. Evidence | Done. Data on Azure, then migration 002 deployed (CD run 46006459555) and the data shown to survive; partial-failure evidence; ADR-8 committed, ADR-10. |
+| Sat 28 | Docs and submission | Done. Free-offer findings, diagrams, README, final checks; `submission` tag on the PR #28 merge (CD run 46144271968). |
+| Sun 29 | Final | AI_USAGE.md "In my own words" for the A2 rows, the report, the submission form. |
 
-- Commit rule check: 2026-11-20 holds 18 commits, so A2 needs at least 45 commits in total for no
-  day to exceed 40%; spreading Phases 5-6 and the docs over 25-27 gives 9 distinct days (17, 18, 19, 20, 22, 24, 25, 26, 27).
+- Commit rule check (2026-11-29, before today's commits): 62 non-merge A2 commits on `main` over 9
+  distinct days (17, 18, 19, 20, 22, 24, 25, 27, 28); the busiest day, 2026-11-20, holds 16 (26%), under 40%.
 - The detail of each phase comes from me at the start of that phase. This table is only the outline.
 - If a phase runs late, tell me as soon as you see it and ask me what to cut. Never cut on your
   own, and never cut the commit days, the migration evidence, partial-failure handling, the
