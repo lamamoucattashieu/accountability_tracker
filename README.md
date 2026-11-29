@@ -202,12 +202,11 @@ cd services/checkins && ruff check --select E4,E7,E9,F .   # real errors only, n
 ```
 
 Each service's OpenAPI document (`services/<name>/openapi.json`) is generated from the code and
-committed. After changing an endpoint, regenerate it from the service's folder:
+committed. It is JSON, not `openapi.yaml`, because FastAPI writes JSON natively and spec 8a allows
+`.json`; `system.yaml` points to these files. After changing an endpoint, regenerate it from the service's folder:
 
 ```bash
-python -c "import json, pathlib, main; pathlib.Path('openapi.json').write_text(json.dumps(main.app.openapi(), indent=2) + '
-', encoding='utf-8', newline='
-')"
+python -c "import json, pathlib, main; pathlib.Path('openapi.json').write_text(json.dumps(main.app.openapi(), indent=2) + '\n', encoding='utf-8', newline='\n')"
 ```
 
 ## Continuous integration
